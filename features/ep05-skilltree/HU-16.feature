@@ -3,30 +3,47 @@ Como estudiante autodidacta
 Quiero visualizar los nodos del SkillTree bloqueados si no he completado los temas previos
 Para evitar saltarme bases tecnológicas
 User Story: HU-16
-Scenario 1: Nodo disponible
-Given el [estudiante] completó el [tema previo]
-When el [estudiante] consulta el siguiente [nodo] en su SkillTree
-Then el sistema muestra el nodo [activo y accesible]
+Background:
+# Nodos de ejemplo estimados para la meta Backend Developer
+Given el estudiante tiene un SkillTree con los siguientes nodos:
+nodo
+prerrequisito
+Fundamentos de programación
+ninguno
+Bases de datos SQL
+Fundamentos de programación
+APIs REST
+Fundamentos de programación, Bases de datos SQL
+Autenticación y seguridad
+APIs REST
 
-Input:
-- Estudiante: es el estudiante que navega por su SkillTree
-- Tema previo: es el nodo prerrequisito que el estudiante ya completó
-- Nodo: es el siguiente nodo del SkillTree que el estudiante consulta
-Output:
-- Activo y accesible: es el estado con el que el sistema muestra el nodo consultado, habilitado para el estudiante
-Scenario 2: Nodo bloqueado
-Given el [estudiante] no ha completado los [prerrequisitos] anteriores según el estado de nodos:
-  | nodo           | prerrequisitos_completos | estado_esperado |
-  | Consultas SQL  | sí                       | activo          |
-  | APIs REST      | no                       | color gris      |
-When el [estudiante] hace clic en un [nodo de nivel superior]
-Then el sistema mantiene el nodo en [color gris]
-And el sistema muestra el [mensaje de bloqueo] "Debes completar los temas anteriores para desbloquear esta habilidad"
+Scenario Outline: Nodo disponible   (AT-16-01 · Normal)
+Given el estudiante completó los temas previos "<temas_previos>"
+When el estudiante consulta el siguiente nodo "<nodo>" en su SkillTree
+Then el sistema muestra el nodo "<nodo>" activo y accesible
+Examples:
+temas_previos
+nodo
+Fundamentos de programación
+Bases de datos SQL
+Fundamentos de programación, Bases de datos SQL
+APIs REST
+APIs REST
+Autenticación y seguridad
 
-Input:
-- Estudiante: es el estudiante que navega por su SkillTree
-- Prerrequisitos: son los nodos previos que el estudiante aún no ha completado
-- Nodo de nivel superior: es el nodo al que el estudiante hace clic y cuyos prerrequisitos están incompletos
-Output:
-- Color gris: es el color con el que el sistema mantiene el nodo bloqueado
-- Mensaje de bloqueo: es el texto que indica al estudiante que debe completar los temas anteriores para desbloquear la habilidad
+Scenario Outline: Nodo bloqueado   (AT-16-02 · Excepcional)
+Given el estudiante no ha completado los prerrequisitos anteriores "<prerrequisitos_pendientes>"
+When el estudiante hace clic en el nodo de nivel superior "<nodo>"
+Then el sistema mantiene el nodo "<nodo>" en gris
+And el sistema muestra el mensaje "Debes completar los temas anteriores para desbloquear esta habilidad"
+Examples:
+prerrequisitos_pendientes
+nodo
+Fundamentos de programación
+Bases de datos SQL
+Bases de datos SQL
+APIs REST
+Fundamentos de programación, Bases de datos SQL
+APIs REST
+APIs REST
+Autenticación y seguridad

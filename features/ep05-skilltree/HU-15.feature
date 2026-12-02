@@ -3,26 +3,30 @@ Como estudiante autodidacta
 Quiero que el sistema genere automáticamente un "SkillTree" basado en mis brechas técnicas
 Para tener una ruta de aprendizaje personalizada
 User Story: HU-15
-Scenario 1: Generación de ruta
-Given el [estudiante] completó su [diagnóstico técnico] con las siguientes brechas:
-  | brecha_tecnica | nivel_actual | prioridad |
-  | SQL            | Básico       | Alta      |
-  | APIs REST      | Inicial      | Media     |
-When el [estudiante] presiona "Generar mi Ruta"
-Then el sistema crea y despliega el [árbol de habilidades] interactivo en la pantalla principal
+Scenario Outline: Generación de ruta   (AT-15-01 · Normal)
+Given el estudiante completó su diagnóstico técnico con las brechas "<brechas>"
+When el estudiante presiona "Generar mi Ruta"
+Then el sistema crea y despliega el árbol de habilidades interactivo en la pantalla principal
+And el árbol de habilidades contiene <cantidad_nodos> nodos, uno por cada brecha
+# Brechas de ejemplo para la meta Backend Developer
+Examples:
+brechas
+cantidad_nodos
+Bases de datos SQL
+1
+Bases de datos SQL, APIs REST
+2
+Fundamentos de programación, Bases de datos SQL, APIs REST
+3
+Fundamentos de programación, Bases de datos SQL, APIs REST, Autenticación y seguridad
+4
 
-Input:
-- Estudiante: es el estudiante autenticado en la plataforma que realiza la acción
-- Diagnóstico técnico: es el resultado del cuestionario técnico inicial, con las brechas técnicas del estudiante
-Output:
-- Árbol de habilidades: es el SkillTree interactivo que se muestra en la pantalla principal, generado según las brechas técnicas del estudiante
-Scenario 2: Intento sin diagnóstico
-Given el [estudiante] no ha realizado el [autodiagnóstico]
-When el [estudiante] intenta acceder a "Mi SkillTree"
-Then el sistema muestra el [mensaje de diagnóstico pendiente] "Debes completar tu diagnóstico para generar tu ruta de aprendizaje"
-
-Input:
-- Estudiante: es el estudiante que intenta acceder a su SkillTree
-- Autodiagnóstico: es el cuestionario técnico inicial que el estudiante aún no ha completado
-Output:
-- Mensaje de diagnóstico pendiente: es el texto que indica al estudiante que debe completar su diagnóstico para generar su ruta de aprendizaje
+Scenario Outline: Intento sin diagnóstico   (AT-15-02 · Excepcional)
+Given el estudiante no ha realizado el autodiagnóstico
+And el estudiante <situacion>
+When el estudiante intenta acceder a "Mi SkillTree"
+Then el sistema muestra el mensaje "Debes completar tu diagnóstico para generar tu ruta de aprendizaje"
+Examples:
+situacion
+nunca ingresó al cuestionario técnico
+abandonó el cuestionario técnico sin enviarlo
