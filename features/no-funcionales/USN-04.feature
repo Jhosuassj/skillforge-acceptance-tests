@@ -5,7 +5,11 @@ Para confiar en el porcentaje de compatibilidad calculado
 User Story: USN-04
 Scenario 1: Validación de precisión mínima del 85% sobre 100 vacantes
 Given el [modelo de NLP] analiza un conjunto de [100 vacantes de prueba] etiquetadas manualmente
-When se comparan las [etiquetas extraídas] contra la [validación manual]
+When se comparan las [etiquetas extraídas] contra la [validación manual]:
+  | vacante_id | skills_esperadas     | skills_detectadas_nlp |
+  | VAC-001    | Python, SQL, Git     | Python, SQL, Git      |
+  | VAC-002    | React, TypeScript    | React, TypeScript     |
+  | VAC-003    | Docker, FastAPI, AWS | Docker, FastAPI       |
 Then la [tasa de coincidencia] es igual o superior al 85%
 Input:
 - Modelo de NLP y 100 vacantes de prueba: conjunto de ofertas laborales de referencia

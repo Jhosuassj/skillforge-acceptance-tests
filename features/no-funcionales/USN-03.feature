@@ -4,7 +4,9 @@ Quiero que la plataforma esté disponible el 99.5% del tiempo mensual
 Para acceder a mis recursos de estudio a cualquier hora
 User Story: USN-03
 Scenario 1: Cumplimiento del umbral mensual de disponibilidad en producción
-Given la [plataforma SkillForge] opera en [producción] durante un mes calendario
+Given la [plataforma SkillForge] opera en [producción] durante un mes calendario con los siguientes registros:
+  | periodo     | disponibilidad_registrada | umbral_minimo |
+  | Mes actual  | 99.8%                     | 99.5%         |
 When se consulta el [registro de monitoreo de disponibilidad mensual]
 Then el [porcentaje de disponibilidad] es mayor o igual al 99.5%
 Input:

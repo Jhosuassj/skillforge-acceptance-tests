@@ -4,10 +4,13 @@ Quiero marcar manualmente un nodo como "Completado"
 Para llevar un registro actualizado de mi avance
 User Story: HU-19
 Scenario 1: Marcado de nodo
-Given el [estudiante] está en el panel de detalle de un [nodo activo]
+Given el [estudiante] está en el panel de detalle de un [nodo activo] con los siguientes datos:
+  | nodo                | estado_inicial | estado_final | color_final |
+  | SQL y bases de datos | En progreso    | Completado   | verde       |
 When el [estudiante] presiona "Marcar como Completado"
 Then la plataforma actualiza el [estado del nodo] a "Completado"
 And la plataforma cambia el [color del nodo] a verde en la ruta
+
 Input:
 - Estudiante: es el estudiante que marca su avance
 - Nodo activo: es el nodo habilitado cuyo panel de detalle visualiza el estudiante

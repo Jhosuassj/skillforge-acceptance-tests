@@ -6,7 +6,13 @@ User Story: HU-12
 Scenario 1: Etiquetado automático de habilidades técnicas en texto no estructurado
 Given una [oferta laboral] contiene el texto "Se requiere experiencia en Python, FastAPI, PostgreSQL y Docker"
 When el [algoritmo de NLP] procesa la publicación
-Then el sistema genera las [etiquetas estandarizadas] (Python, FastAPI, PostgreSQL, Docker) clasificadas por colores según la tecnología
+Then el sistema genera las [etiquetas estandarizadas] (Python, FastAPI, PostgreSQL, Docker) clasificadas por colores según la tecnología:
+  | etiqueta   | categoria_tecnologica | color   |
+  | Python     | Lenguaje              | azul    |
+  | FastAPI    | Framework             | verde   |
+  | PostgreSQL | Base de datos         | morado  |
+  | Docker     | Contenedores          | naranja |
+
 Input:
 - Oferta laboral: descripción de vacante con requisitos técnicos en texto libre
 - Algoritmo de NLP: módulo de extracción de entidades y habilidades técnicas

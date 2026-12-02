@@ -7,6 +7,7 @@ Scenario 1: Nodo disponible
 Given el [estudiante] completó el [tema previo]
 When el [estudiante] consulta el siguiente [nodo] en su SkillTree
 Then el sistema muestra el nodo [activo y accesible]
+
 Input:
 - Estudiante: es el estudiante que navega por su SkillTree
 - Tema previo: es el nodo prerrequisito que el estudiante ya completó
@@ -14,10 +15,14 @@ Input:
 Output:
 - Activo y accesible: es el estado con el que el sistema muestra el nodo consultado, habilitado para el estudiante
 Scenario 2: Nodo bloqueado
-Given el [estudiante] no ha completado los [prerrequisitos] anteriores
+Given el [estudiante] no ha completado los [prerrequisitos] anteriores según el estado de nodos:
+  | nodo           | prerrequisitos_completos | estado_esperado |
+  | Consultas SQL  | sí                       | activo          |
+  | APIs REST      | no                       | color gris      |
 When el [estudiante] hace clic en un [nodo de nivel superior]
 Then el sistema mantiene el nodo en [color gris]
 And el sistema muestra el [mensaje de bloqueo] "Debes completar los temas anteriores para desbloquear esta habilidad"
+
 Input:
 - Estudiante: es el estudiante que navega por su SkillTree
 - Prerrequisitos: son los nodos previos que el estudiante aún no ha completado

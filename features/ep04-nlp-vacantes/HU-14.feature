@@ -4,9 +4,15 @@ Quiero visualizar el nivel de alineación de mi perfil técnico frente a una vac
 Para identificar qué porcentaje de las competencias domino y cuáles brechas debo cubrir antes de postular
 User Story: HU-14
 Scenario 1: Cálculo de alineación y resaltado de brechas en el SkillTree
-Given el [estudiante] tiene sus [habilidades registradas] (Python, SQL) y selecciona una [vacante] que exige Python, SQL, Docker y FastAPI
+Given el [estudiante] tiene sus [habilidades registradas] (Python, SQL) y selecciona una [vacante] que exige Python, SQL, Docker y FastAPI:
+  | competencia | estado_perfil | brecha_en_skilltree |
+  | Python      | Dominada      | no                  |
+  | SQL         | Dominada      | no                  |
+  | Docker      | Brecha        | sí                  |
+  | FastAPI     | Brecha        | sí                  |
 When el [estudiante] abre el detalle de la oferta
 Then la plataforma calcula el [nivel de alineación] (50%) y resalta en su [SkillTree] los nodos Docker y FastAPI como brechas a cubrir
+
 Input:
 - Habilidades registradas: competencias del perfil del estudiante
 - Vacante: oferta laboral con lista de skills requeridas

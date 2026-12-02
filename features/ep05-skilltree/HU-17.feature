@@ -6,7 +6,12 @@ User Story: HU-17
 Scenario 1: Despliegue de recursos
 Given el [estudiante] interactúa con un [nodo desbloqueado]
 When el [estudiante] hace clic sobre el nodo
-Then el sistema despliega un [panel lateral] con enlaces directos a [documentación], [videos] y [cursos gratuitos]
+Then el sistema despliega un [panel lateral] con enlaces directos a [documentación], [videos] y [cursos gratuitos]:
+  | tipo_recurso     | recurso_asociado               |
+  | Documentación    | Documentación oficial SQL      |
+  | Videos           | Curso introductorio en video   |
+  | Cursos gratuitos | Curso gratuito para principios |
+
 Input:
 - Estudiante: es el estudiante que navega por su SkillTree
 - Nodo desbloqueado: es el nodo cuyos prerrequisitos ya fueron completados y sobre el que el estudiante hace clic

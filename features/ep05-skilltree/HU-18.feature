@@ -4,10 +4,15 @@ Quiero recibir una alerta en mi SkillTree cuando una tecnología de mi ruta pres
 Para evaluar si debo reemplazarla por una herramienta emergente
 User Story: HU-18
 Scenario 1: Alerta de obsolescencia por regla
-Given un [nodo] de la ruta contiene una [tecnología] cuya [demanda] cayó más del 60% durante 3 meses seguidos en vacantes activas
+Given un [nodo] de la ruta contiene una [tecnología] cuya [demanda] cayó más del 60% durante 3 meses seguidos en vacantes activas:
+  | periodo | variacion_demanda | supera_60_porciento |
+  | Mes 1   | -62%              | sí                  |
+  | Mes 2   | -66%              | sí                  |
+  | Mes 3   | -70%              | sí                  |
 When el [usuario] ingresa a su SkillTree
 Then el sistema marca el nodo con una [advertencia roja]
 And el sistema sugiere la [tecnología sustituta emergente]
+
 Input:
 - Nodo: es el nodo de la ruta del estudiante que contiene la tecnología evaluada
 - Tecnología: es la tecnología asociada al nodo
